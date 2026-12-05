@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Words</title>
+<style>
+@property --bg1{syntax:'<color>';inherits:true;initial-value:#FBF7F0}
+@property --bg2{syntax:'<color>';inherits:true;initial-value:#EDE3D2}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#3A2F25}
+@property --acc{syntax:'<color>';inherits:true;initial-value:#9C8266}
+@property --trk{syntax:'<color>';inherits:true;initial-value:#D9CCB6}
+@property --card{syntax:'<color>';inherits:true;initial-value:#FFFDF8}
+@property --ok{syntax:'<color>';inherits:true;initial-value:#5F8A5A}
+@property --bad{syntax:'<color>';inherits:true;initial-value:#B4533C}
+:root{transition:--bg1 .5s ease,--bg2 .5s ease,--ink .5s ease,--acc .5s ease,--trk .5s ease,--card .5s ease,--ok .5s ease,--bad .5s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app.fi>:not(.top){animation:fi .4s cubic-bezier(.22,1,.36,1) both}
+:root{--bg1:#FBF7F0;--bg2:#EDE3D2;--ink:#3A2F25;--acc:#9C8266;--trk:#D9CCB6;--card:#FFFDF8;--ok:#5F8A5A;--bad:#B4533C;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2A231C;--bg2:#1F1A15;--ink:#F3EADB;--acc:#C2A987;--trk:#4A3F33;--card:#352D24;--ok:#8DBB86;--bad:#E08A72;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2A231C;--bg2:#1F1A15;--ink:#F3EADB;--acc:#C2A987;--trk:#4A3F33;--card:#352D24;--ok:#8DBB86;--bad:#E08A72;color-scheme:dark}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg2) linear-gradient(var(--bg1),var(--bg2)) fixed;color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:12px 18px 16px;min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;min-height:48px;margin-bottom:8px}.rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.th{width:36px;height:36px;border-radius:18px;background:var(--trk);font-size:17px;line-height:1}.ht{font:700 30px/40px Georgia,serif}
+.ib{width:40px;height:40px;border-radius:20px;background:var(--trk)}
+.fire{display:flex;gap:5px;align-items:center;padding:8px 14px;border-radius:20px;background:var(--trk);font-weight:700}
+.fire span{filter:grayscale(1);opacity:.5}
+.fire.on{background:#F7DFC3;color:#3A2F25}
+.fire.on span{filter:none;opacity:1}
+h1{font:700 34px/1.1 Georgia,serif;margin:12px 0 8px}
+.sub{opacity:.7;margin:0 0 22px}
+.mode{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--trk);border-radius:22px;padding:22px;margin-bottom:14px}
+.mode b{display:block;font:700 22px Georgia,serif;margin-bottom:4px}
+.mode small{opacity:.7;font-size:15px}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:6px 18px 18px}
+.tc{flex:0 0 76%;scroll-snap-align:center;background:var(--card);border:1px solid var(--trk);border-radius:26px;padding:26px 22px;text-align:left;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.tc b{font:700 28px/1.15 Georgia,serif}
+.tc small{opacity:.7}
+.bar{height:6px;border-radius:3px;background:var(--trk);margin:6px 0 14px}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .7s cubic-bezier(.22,1,.36,1)}
+.wc{flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--card);border:1px solid var(--trk);border-radius:26px;padding:26px 22px;margin-bottom:16px;min-height:200px}
+.wc .w{font:700 38px/1.1 Georgia,serif;overflow-wrap:anywhere}
+.wc .m{font-size:17px;opacity:.75;margin-top:10px}
+.wc .r{font:600 21px/1.3 -apple-system,system-ui,sans-serif;margin-top:22px;padding-top:14px;border-top:1px solid var(--trk)}
+.nav{display:flex;gap:12px;position:sticky;bottom:0;padding-bottom:4px}
+.nav .btn{flex:1}
+.btn{padding:15px 22px;border-radius:28px;background:var(--ink);color:var(--bg1);font-weight:600}
+.btn.g{background:var(--trk);color:var(--ink)}
+.btn[disabled]{opacity:.35;cursor:default}
+.pr{text-align:center;margin:26px 0 30px;min-height:80px;font:700 28px/1.25 Georgia,serif}
+.pr.e{font-style:italic;font-weight:400;font-size:23px}
+.lab{text-align:center;font-size:14px;opacity:.65;margin-top:4px}
+.cells{display:flex;gap:6px;position:relative;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin:0 -18px 26px;padding:4px 18px;cursor:text}.cells::-webkit-scrollbar{display:none}.cells>:first-child{margin-left:auto}.cells>:last-child{margin-right:auto}
+.c{flex:0 0 auto;width:40px;height:48px;border-radius:10px;border:2px solid var(--trk);background:var(--card);display:flex;align-items:center;justify-content:center;font:700 22px Georgia,serif;text-transform:lowercase}
+.c.a{border-color:var(--acc)}
+.sep{flex:0 0 auto;width:12px;display:flex;align-items:center;justify-content:center;color:var(--acc);font-size:22px}
+.ok .c{border-color:var(--ok);color:var(--ok)}
+.bad .c{border-color:var(--bad);color:var(--bad)}
+#inp{position:fixed;opacity:0;width:1px;height:1px;left:0;top:0;border:0;padding:0;font-size:16px;pointer-events:none}
+.ic{font-size:84px;line-height:1;text-align:center;margin:0 0 16px;filter:drop-shadow(0 10px 8px rgba(58,47,37,.28))}.ic.q{font-size:68px;margin:20px 0 0}.big{font:700 84px/1 Georgia,serif;text-align:center;margin:8px 0 2px}
+.trophy{font-size:96px;line-height:1;text-align:center;margin-top:14px;filter:drop-shadow(0 12px 10px rgba(58,47,37,.3));animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.cmp{text-align:center;font:600 22px Georgia,serif;margin-bottom:10px;opacity:.85}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.conf i{position:absolute;left:50%;top:26%;width:9px;height:14px;border-radius:2px;animation:fly 2s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:1}30%{transform:translate(calc(var(--dx) * .6),var(--up)) rotate(calc(var(--r) * .4))}85%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.msg{text-align:center;opacity:.75;margin-bottom:20px}
+.fl{background:var(--card);border:1px solid var(--trk);border-radius:18px;padding:6px 16px;margin-bottom:18px}
+.fl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--trk)}
+.fl div:last-child{border:0}
+.col{display:flex;flex-direction:column;gap:12px}
+.ct{display:flex;align-items:center;justify-content:space-between;margin:10px 0 18px}
+.cm{background:none;font:700 30px/1.1 Georgia,serif;padding:4px 12px 4px 0}
+.ar{display:flex;gap:8px}.ar .ib{font-size:22px;line-height:1}
+.wd,.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.wd{text-align:center;font-size:13px;opacity:.65;margin-bottom:8px}
+.d{aspect-ratio:1;border-radius:12px;background:var(--trk)}
+.d.on{background:#E8761E}.d.f{opacity:.4}.d.t{box-shadow:0 0 0 2px var(--ink)}.d.e{background:none}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pk.y{grid-template-columns:repeat(4,1fr)}
+.pk button{padding:16px 0;border-radius:16px;background:var(--card);border:1px solid var(--trk);font-weight:600}
+.pk button.s{background:var(--ink);color:var(--bg1)}
+.leg{display:flex;gap:18px;margin-top:20px;font-size:14px;opacity:.75}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const RAW=`#People
+Self-esteem|belief in yourself|самооценка
+Stereotypical|having typical qualities|стереотипный
+Fallible|able to make mistakes and be wrong|склонный к ошибкам
+Sociable|friendly or seeking company|общительный
+Tendency|recurring action or behavior|склонность, тенденция
+Gender|sex (male or female)|пол (гендер)
+Lifetime|period of time you are alive|жизнь, срок жизни
+Empathise|understand someone’s feelings|сопереживать
+Hardwired|automatic behavior|врождённый, заложенный
+Habitually|usually or repeatedly|по привычке, обычно
+Adolescent|teenager|подросток
+Sibling|brother or sister|брат или сестра
+Characteristic|typical feature|характерная черта
+Responsibility|duty|ответственность
+Individual|person|личность, индивид
+Resemble|look like|напоминать, быть похожим
+Reliable|can be trusted|надёжный
+Bond|close tie / link|связь
+Conscious|aware|осознающий
+Inherent|natural / instinctive|присущий
+#Health and fitness
+Allergic|react badly to|аллергичный
+Harmful|unsafe|вредный
+Appetite|desire for food|аппетит
+Lifestyle|the way you live|образ жизни
+Ingredients|contents of food|ингредиенты, состав
+Recovery|getting better (from illness)|выздоровление
+Hunger|need for food|голод
+Treatment|medical care|лечение
+Nutritious|full of vitamins|питательный
+Suffer|feel pain|страдать
+Sedentary|sitting a lot or inactive|малоподвижный
+Psychological|mental|психологический
+Beneficial|helpful / positive|полезный
+Intake|amount you take in|потребление
+Detrimental|harmful / negative|пагубный
+Eradicate|get rid of / eliminate / wipe out|искоренять
+Well-being|health and happiness|благополучие
+Severity|how serious something is|тяжесть, серьёзность
+Preventive|intended to stop something bad|профилактический
+Additives|chemicals added to food|добавки
+#Science
+Elementary|basic|базовый
+Combine|mix together|объединять, смешивать
+Analyse|examine in detail|анализировать
+Exposure|in contact with|воздействие
+Detergent|soap|моющее средство
+Side effects|unwanted reactions|побочные эффекты
+Basis|the principal idea|основа
+Toxic|poisonous|токсичный
+Fertilizer|plant food|удобрение
+Contaminated|polluted|загрязнённый
+Ascertain|make sure or establish|выяснить, удостовериться
+Breakthrough|important new discovery|прорыв
+Release|allow to escape (gas) or give off|выделять, высвобождать
+Accumulate|collect over time, gather or build up|накапливать
+Absorb|take in or soak up (liquid or gas)|поглощать
+Synthetic|man-made or artificial|синтетический
+Potential|ability / capability|потенциал
+Advances|progress or developments|достижения, прогресс
+Precise|exact or accurate|точный
+Quantify|count or measure|измерять количественно
+#Community
+Antisocial|against society|асоциальный
+Conform|follow the rules|подчиняться, соответствовать
+Cooperate|work together|сотрудничать, содействовать
+Mindset|attitude|склад ума, мышление
+Minority|small percentage|меньшинство
+Shun|avoid|избегать
+Conventional|traditional|традиционный
+Interaction|communication|взаимодействие
+Pressure|stress|давление
+Conduct|behavior|поведение
+Considerate|kind and helpful or thoughtful|внимательный, заботливый
+Mainstream|common or average (ideas)|общепринятый, основной
+Civilization|culturally advanced human society|цивилизация
+Supportive|helpful and encouraging|поддерживающий
+Appropriate|suitable|подходящий
+Engage|join in or get involved|вовлекаться
+Voluntary|done willingly or without payment|добровольный
+Charitable|helping the poor or needy|благотворительный
+Foster|help something grow (attitude or idea)|способствовать, взращивать
+Multicultural|having many different cultures|мультикультурный
+#Study
+Theoretical|academic or not proven|теоретический
+Educational|related to teaching and learning|образовательный
+Acquire|gain or get|приобретать
+Compulsory|must be done|обязательный
+Valid|reasonable|обоснованный
+Determine|discover or find out|определять, выяснять
+Establish|prove|доказывать, устанавливать
+Significant|important|значительный
+Review|check or go over|пересматривать, повторять
+Concentrate|think very hard|сосредоточиться
+Specialize|concentrate on one subject|специализироваться
+Profound|deep or intense (effect or feeling)|глубокий
+Cognitive|connected to thinking or mental|когнитивный
+Curiosity|desire to know or find out / interest|любопытство
+Achievement|reaching a goal or success|достижение
+Failure|lack of success or collapse|неудача, провал
+Determination|trying hard or not giving up|решимость, упорство
+Miscalculation|bad judgment or calculation|просчёт
+Collaborate|work together with|работать совместно
+Methodical|in a careful or ordered way|методичный`;
+
+const T=[];
+RAW.split('\n').forEach(l=>{if(l[0]=='#')T.push({n:l.slice(1),w:[]});else T[T.length-1].w.push(l.split('|'))});
+const EM='💪 🏷️ 🤷 🥳 📈 🚻 ⏳ 🤗 🔌 🔁 🧒 👫 🎭 📋 🧍 👯 🛡️ 🔗 👀 🧬 🤧 ⚠️ 🍽️ 🏃 🧂 🩹 🍞 💊 🥗 🤕 🛋️ 🧠 👍 🥤 👎 🧹 🧘 🌡️ 💉 🥫 🧱 🥣 🔍 ☢️ 🧼 😵 🏗️ ☠️ 🌱 🦠 ✅ 💡 💨 📚 🧽 🤖 🌟 🚀 🎯 📏 🙅 🐑 🤝 🧭 🥧 🚫 🏛️ 💬 😰 🎩 💐 📺 🏙️ 🙌 👔 🙋 ✋ 🎁 🌻 🌍 📐 🎓 🛒 📌 ✔️ 🔎 ⚖️ ❗ 📝 🎧 🔬 🌌 🧩 🧐 🏆 📉 🧗 🧮 👥 🗂️'.split(' ');
+let _k=0;T.forEach(t=>t.w.forEach(w=>{w[3]=EM[_k++]||'✨'}));
+const MODES={tr:['Russian → English','You see the Russian word and type it in English.'],mn:['Meaning → English','You see the English definition and type the word.']};
+
+// ---- серия ----
+let st={streak:0,last:''};
+try{const s=JSON.parse(localStorage.getItem('ielts_site')||'null');if(s)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem('ielts_site',JSON.stringify(st))}catch(e){}};
+const ymd=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const TD=()=>ymd(new Date());
+const YD=()=>{const d=new Date();d.setDate(d.getDate()-1);return ymd(d)};
+const lit=()=>st.last===TD();
+const streak=()=>(st.last===TD()||st.last===YD())?st.streak:0;
+if(!st.days){st.days={};if(st.last&&st.streak){const p=st.last.split('-').map(Number);for(let k=0;k<st.streak;k++)st.days[ymd(new Date(p[0],p[1]-1,p[2]-k))]=1}}
+function bump(){st.days=st.days||{};st.days[TD()]=1;if(lit()){save();return}st.streak=(st.last===YD()?st.streak:0)+1;st.last=TD();save()}
+
+// ---- тема ----
+const TH='ielts_theme';
+try{const t=localStorage.getItem(TH);if(t)document.documentElement.dataset.theme=t}catch(e){}
+function curTheme(){return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function toggleTheme(){const n=curTheme()=='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem(TH,n)}catch(e){};R(0)}
+
+// ---- состояние ----
+const V={scr:'home',mode:'tr',t:0,i:0,items:[],q:[],total:0,solved:{},miss:{},val:'',fb:null,res:null};
+const app=document.getElementById('app');
+const $=s=>document.querySelector(s);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const letters=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+const eq=(a,b)=>a===b||a.replace(/z/g,'s')===b.replace(/z/g,'s');
+
+function hdr(back,title){
+  return `<div class="top">${back?`<button class="ib" onclick="go('${back}')" aria-label="Back">←</button>`:(title?`<div class="ht">${title}</div>`:'<span></span>')}<div class="rt"><button class="fire ${lit()?'on':''}" title="Streak" aria-label="Open calendar" onclick="openCal()"><span>🔥</span>${streak()}</button>${V.scr=='quiz'?'':`<button class="th" onclick="toggleTheme()" aria-label="Switch theme">${curTheme()=='dark'?'☀️':'🌙'}</button>`}</div></div>`;
+}
+function go(s){V.scr=s;R()}
+function setMode(m){V.mode=m;go('topics')}
+function openTopic(i){V.t=i;V.i=0;V.pw=null;go('study')}
+function step(d){V.i=Math.max(0,Math.min(T[V.t].w.length-1,V.i+d));R()}
+function openCal(){if(V.scr=='quiz'||V.scr=='cal')return;V.prev=V.scr;const n=new Date();V.cal={y:n.getFullYear(),m:n.getMonth(),pick:null};go('cal')}
+function calShift(d){let y=V.cal.y,m=V.cal.m+d;if(m<0){m=11;y--}if(m>11){m=0;y++}V.cal.y=y;V.cal.m=m;V.cal.pick=null;R()}
+function calPick(k){V.cal.pick=V.cal.pick==k?null:k;R()}
+function setM(m){V.cal.m=m;V.cal.pick=null;R()}
+function setY(y){V.cal.y=y;V.cal.pick=null;R()}
+
+function R(a){R0();app.classList.remove('fi');if(a!==0){void app.offsetWidth;app.classList.add('fi')}}
+function R0(){
+  const s=V.scr;
+  if(s=='home'){
+    app.innerHTML=hdr(0,'IELTS Words')+`<p class="sub">Choose how you want to be tested.</p>`+
+      ['tr','mn'].map(m=>`<button class="mode" onclick="setMode('${m}')"><b>${MODES[m][0]}</b><small>${MODES[m][1]}</small></button>`).join('');
+  }else if(s=='topics'){
+    app.innerHTML=hdr('home')+`<h1>${MODES[V.mode][0]}</h1><p class="sub">Swipe through the topics and pick one.</p><div class="car">`+
+      T.map((t,i)=>`<button class="tc" onclick="openTopic(${i})"><b>${t.n}</b><small>${t.w.length} words · topic ${i+1} of ${T.length}</small></button>`).join('')+`</div>`;
+  }else if(s=='study'){
+    const t=T[V.t],w=t.w[V.i],last=V.i==t.w.length-1;
+    app.innerHTML=hdr('topics')+`<div style="display:flex;justify-content:space-between"><b>${t.n}</b><span style="opacity:.7">${V.i+1} / ${t.w.length}</span></div>
+      <div class="bar"><i id="sb" style="width:${V.pw==null?(V.i+1)/t.w.length*100:V.pw}%"></i></div>
+      <div class="wc"><div class="ic">${w[3]}</div><div class="w">${w[0]}</div><div class="m">${w[1]}</div><div class="r">${w[2]}</div></div>
+      <div class="nav"><button class="btn g" onclick="step(-1)" ${V.i?'':'disabled'}>Back</button>${last?`<button class="btn" onclick="startQuiz(T[V.t].w)">Check</button>`:`<button class="btn" onclick="step(1)">Next</button>`}</div>`;
+    const pc=(V.i+1)/t.w.length*100;requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('#sb');if(b)b.style.width=pc+'%'}));V.pw=pc;
+  }else if(s=='quiz'){
+    app.innerHTML=hdr('topics')+`<div style="display:flex;justify-content:space-between"><b>${T[V.t].n}</b><span id="cnt" style="opacity:.7"></span></div>
+      <div class="bar"><i id="pb" style="width:0"></i></div>
+      <div class="ic q" id="ic"></div><div class="lab" id="lab"></div><div class="pr" id="pr"></div><div id="cl" onclick="$('#inp').focus({preventScroll:true})"></div>
+      <input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer">
+      <button class="btn" onmousedown="event.preventDefault()" onclick="submit()">Submit</button>`;
+    const inp=$('#inp');
+    inp.addEventListener('input',()=>{
+      if(V.fb){inp.value=V.val;return}
+      const n=letters(V.items[V.q[0]][0]).length;
+      V.val=letters(inp.value).slice(0,n);inp.value=V.val;paint();
+    });
+    inp.addEventListener('keydown',e=>{if(e.key=='Enter')submit()});
+    showQ();inp.focus({preventScroll:true});
+  }else if(s=='cal'){
+    const c=V.cal,MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const off=(new Date(c.y,c.m,1).getDay()+6)%7,n=new Date(c.y,c.m+1,0).getDate(),now=new Date(),tk=ymd(now);
+    let cl='',cnt=0;
+    for(let k=0;k<off;k++)cl+='<div class="d e"></div>';
+    for(let d=1;d<=n;d++){const key=c.y+'-'+(c.m+1)+'-'+d,on=st.days&&st.days[key];if(on)cnt++;const fut=new Date(c.y,c.m,d)>now;cl+=`<div class="d${on?' on':''}${fut?' f':''}${key==tk?' t':''}"></div>`}
+    let body;
+    if(c.pick=='m')body=`<div class="pk">${MN.map((x,i)=>`<button class="${i==c.m?'s':''}" onclick="setM(${i})">${x.slice(0,3)}</button>`).join('')}</div>`;
+    else if(c.pick=='y'){const y0=now.getFullYear()-8,ys=[];for(let y=y0;y<=y0+13;y++)ys.push(y);body=`<div class="pk y">${ys.map(y=>`<button class="${y==c.y?'s':''}" onclick="setY(${y})">${y}</button>`).join('')}</div>`}
+    else body=`<div class="wd">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cg" id="cg">${cl}</div><div class="leg"><span><i style="background:#E8761E"></i>Learned</span><span><i style="background:var(--trk)"></i>Missed</span></div><p class="msg" style="margin-top:14px">${cnt} ${cnt==1?'day':'days'} learned this month</p>`;
+    app.innerHTML=hdr(V.prev||'home')+`<div class="ct"><div><button class="cm" onclick="calPick('m')">${MN[c.m]}</button><button class="cm" onclick="calPick('y')">${c.y}</button></div><div class="ar"><button class="ib" onclick="calShift(-1)" aria-label="Previous month">‹</button><button class="ib" onclick="calShift(1)" aria-label="Next month">›</button></div></div>`+body;
+    const g=$('#cg');
+    if(g){let x0=0;g.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});g.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)calShift(dx<0?1:-1)},{passive:true})}
+  }else if(s=='result'){
+    const r=V.res;
+    app.innerHTML=hdr()+`<div class="trophy">🏆</div><div class="big">${r.pct}%</div><div class="cmp">complete</div><div class="msg">${r.pct==100?'Every word correct. Great work!':'Topic “'+T[V.t].n+'” complete. Streak extended.'}</div>`+
+      (r.failed.length?`<div class="fl">${r.failed.map(f=>`<div><b>${f[0]}</b><span>${f[2]}</span></div>`).join('')}</div>`:'')+
+      `<div class="col">${r.failed.length?`<button class="btn" onclick="startQuiz(V.res.failed)">Retry mistakes (${r.failed.length})</button>`:''}<button class="btn g" onclick="go('topics')">Back to topics</button></div>`;
+  }
+}
+
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.createElement('div');c.className='conf';
+  const cols=['#E8761E','#F7B955','#9C8266','#5F8A5A','#E08A72','#F3EADB','#D9CCB6'];
+  const r=(a,b)=>a+Math.random()*(b-a);
+  for(let k=0;k<70;k++){
+    const p=document.createElement('i');
+    p.style.cssText=`background:${cols[k%cols.length]};--dx:${r(-170,170)}px;--up:${-r(120,260)}px;--dy:${r(240,560)}px;--r:${r(-720,720)}deg;width:${r(7,11)}px;height:${r(10,16)}px;animation-delay:${r(0,.15)}s`;
+    c.appendChild(p);
+  }
+  document.body.appendChild(c);setTimeout(()=>c.remove(),2400);
+}
+// ---- проверка ----
+function startQuiz(items){
+  V.items=items;V.q=shuf(items.map((_,i)=>i));V.total=items.length;
+  V.solved={};V.miss={};V.val='';V.fb=null;V.scr='quiz';R();
+}
+function cells(w,fb){
+  const lw=letters(w);let k=0;
+  const n=w.length;
+  return `<div class="cells ${fb||''}" style="--n:${n}">`+[...w].map(ch=>{
+    if(/[a-z]/i.test(ch)){const v=fb=='bad'?lw[k]:(V.val[k]||'');const a=!fb&&k==V.val.length;k++;return `<div class="c${a?' a':''}">${v}</div>`}
+    return `<div class="sep">${ch==' '?'':ch}</div>`;
+  }).join('')+`</div>`;
+}
+function paint(){
+  const w=V.items[V.q[0]][0];
+  const old=$('#cl .cells'),sl=old?old.scrollLeft:0;
+  $('#cl').innerHTML=cells(w,V.fb);
+  const el=$('#cl .cells');el.scrollLeft=sl;
+  const a=el.querySelector('.c.a');
+  if(a)el.scrollLeft=Math.max(0,a.offsetLeft-el.clientWidth/2+a.offsetWidth/2);
+}
+function showQ(){
+  const it=V.items[V.q[0]];
+  const solved=Object.keys(V.solved).length;
+  $('#pb').style.width=(solved/V.total*100)+'%';
+  $('#cnt').textContent=solved+' / '+V.total;
+  $('#ic').textContent=it[3];
+  $('#lab').textContent=V.mode=='tr'?'Translate into English':'Type the word for this definition';
+  const pr=$('#pr');
+  pr.className='pr'+(V.mode=='mn'?' e':'');
+  pr.textContent=V.mode=='tr'?it[2]:it[1];
+  V.val='';V.fb=null;$('#inp').value='';paint();
+}
+function submit(){
+  if(V.fb||!V.val)return;
+  const idx=V.q[0],it=V.items[idx];
+  const ok=eq(V.val,letters(it[0]));
+  V.fb=ok?'ok':'bad';paint();
+  if(ok){const n=Object.keys(V.solved).length+1;$('#pb').style.width=(n/V.total*100)+'%';$('#cnt').textContent=n+' / '+V.total}
+  setTimeout(()=>{
+    if(ok){V.q.shift();V.solved[idx]=1}
+    else if(V.miss[idx]){return finish()}
+    else{V.miss[idx]=1;V.q.push(V.q.shift())}
+    if(!V.q.length)return finish();
+    showQ();$('#inp').focus({preventScroll:true});
+  },ok?650:1600);
+}
+function finish(){
+  const failed=V.items.filter((_,i)=>!V.solved[i]);
+  V.res={pct:Math.round(100*(V.total-failed.length)/V.total),failed};
+  bump();V.scr='result';R();confetti();
+}
+R();
+</script>
+</body>
+</html>
