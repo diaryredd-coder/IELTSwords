@@ -85,6 +85,12 @@ h1{font:700 34px/1.1 Georgia,serif;margin:12px 0 8px}
 .leg{display:flex;gap:18px;margin-top:20px;font-size:14px;opacity:.75}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.in{width:100%;box-sizing:border-box;padding:15px 16px;margin-bottom:10px;border-radius:16px;border:1px solid var(--trk);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.in:focus{outline:2px solid var(--acc)}
+.lk{background:none;text-decoration:underline;opacity:.8;padding:0}
+.acct{margin-top:auto;padding-top:24px;text-align:center;font-size:14px;opacity:.7;overflow-wrap:anywhere}
+.splash{margin:auto;font-size:64px;animation:pop .8s ease both}
+.auth{width:100%;max-width:420px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -203,25 +209,25 @@ let _k=0;T.forEach(t=>t.w.forEach(w=>{w[3]=EM[_k++]||'✨'}));
 const MODES={tr:['Russian → English','You see the Russian word and type it in English.'],mn:['Meaning → English','You see the English definition and type the word.']};
 
 // ---- серия ----
-let st={streak:0,last:''};
-try{const s=JSON.parse(localStorage.getItem('ielts_site')||'null');if(s)st=s}catch(e){}
-const save=()=>{try{localStorage.setItem('ielts_site',JSON.stringify(st))}catch(e){}};
+let st={streak:0,last:'',days:{}};
+const save=()=>{if(V.user&&window.FB)FB.save(V.user.uid,st).catch(()=>{})};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ymd=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const TD=()=>ymd(new Date());
 const YD=()=>{const d=new Date();d.setDate(d.getDate()-1);return ymd(d)};
 const lit=()=>st.last===TD();
 const streak=()=>(st.last===TD()||st.last===YD())?st.streak:0;
-if(!st.days){st.days={};if(st.last&&st.streak){const p=st.last.split('-').map(Number);for(let k=0;k<st.streak;k++)st.days[ymd(new Date(p[0],p[1]-1,p[2]-k))]=1}}
+function norm(s){s=s||{};s.days=s.days||{};s.streak=s.streak||0;s.last=s.last||'';if(!Object.keys(s.days).length&&s.last&&s.streak){const p=s.last.split('-').map(Number);for(let k=0;k<s.streak;k++)s.days[ymd(new Date(p[0],p[1]-1,p[2]-k))]=1}return s}
 function bump(){st.days=st.days||{};st.days[TD()]=1;if(lit()){save();return}st.streak=(st.last===YD()?st.streak:0)+1;st.last=TD();save()}
 
 // ---- тема ----
 const TH='ielts_theme';
 try{const t=localStorage.getItem(TH);if(t)document.documentElement.dataset.theme=t}catch(e){}
 function curTheme(){return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-function toggleTheme(){const n=curTheme()=='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem(TH,n)}catch(e){};R(0)}
+function toggleTheme(){const n=curTheme()=='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem(TH,n)}catch(e){};st.theme=n;save();R(0)}
 
 // ---- состояние ----
-const V={scr:'home',mode:'tr',t:0,i:0,items:[],q:[],total:0,solved:{},miss:{},val:'',fb:null,res:null};
+const V={scr:'load',user:null,mode:'tr',t:0,i:0,items:[],q:[],total:0,solved:{},miss:{},val:'',fb:null,res:null};
 const app=document.getElementById('app');
 const $=s=>document.querySelector(s);
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -244,9 +250,11 @@ function setY(y){V.cal.y=y;V.cal.pick=null;R()}
 function R(a){R0();app.classList.remove('fi');if(a!==0){void app.offsetWidth;app.classList.add('fi')}}
 function R0(){
   const s=V.scr;
+  if(s=='load'){app.innerHTML='<div class="splash">🔥</div>';return}
+  if(s=='auth'){authView();return}
   if(s=='home'){
     app.innerHTML=hdr(0,'IELTS Words')+`<p class="sub">Choose how you want to be tested.</p>`+
-      ['tr','mn'].map(m=>`<button class="mode" onclick="setMode('${m}')"><b>${MODES[m][0]}</b><small>${MODES[m][1]}</small></button>`).join('');
+      ['tr','mn'].map(m=>`<button class="mode" onclick="setMode('${m}')"><b>${MODES[m][0]}</b><small>${MODES[m][1]}</small></button>`).join('')+`<div class="acct">${esc(V.user?(V.user.email||V.user.displayName||''):'')} · <button class="lk" onclick="logout()">Log out</button></div>`;
   }else if(s=='topics'){
     app.innerHTML=hdr('home')+`<h1>${MODES[V.mode][0]}</h1><p class="sub">Swipe through the topics and pick one.</p><div class="car">`+
       T.map((t,i)=>`<button class="tc" onclick="openTopic(${i})"><b>${t.n}</b><small>${t.w.length} words · topic ${i+1} of ${T.length}</small></button>`).join('')+`</div>`;
@@ -356,7 +364,67 @@ function finish(){
   V.res={pct:Math.round(100*(V.total-failed.length)/V.total),failed};
   bump();V.scr='result';R();confetti();
 }
+
+// ---- login ----
+function authView(){
+  app.innerHTML=`<div class="auth"><div class="trophy" style="animation:none;margin-top:28px">🔥</div><h1 style="text-align:center">IELTS Words</h1><p class="sub" style="text-align:center">Sign in to keep your streak and progress on every device.</p>
+  <div class="msg" id="aerr" style="color:var(--bad);min-height:22px;margin-bottom:8px"></div>
+  <input class="in" id="em" type="email" placeholder="Email" autocomplete="email" autocapitalize="off">
+  <input class="in" id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <div class="col"><button class="btn" onclick="doAuth('in')">Log in</button><button class="btn g" onclick="doAuth('up')">Create account</button><button class="btn g" onclick="doGoogle()">Continue with Google</button></div>
+  <p class="msg" style="margin-top:16px"><button class="lk" onclick="forgot()">Forgot password?</button></p></div>`;
+}
+const AE={'auth/invalid-credential':'Wrong email or password.','auth/invalid-email':'That email does not look right.','auth/email-already-in-use':'This email already has an account. Try logging in.','auth/weak-password':'Password must be at least 6 characters.','auth/missing-password':'Enter your email and password.','auth/too-many-requests':'Too many attempts. Try again later.','auth/network-request-failed':'No connection. Check your internet.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/popup-blocked':'Your browser blocked the Google window. Allow popups or use email.','auth/unauthorized-domain':'This website address is not allowed in Firebase yet.'};
+function aerr(e){const el=$('#aerr');if(!el)return;el.style.color='var(--bad)';el.textContent=!e?'':(e.code in AE?AE[e.code]:'Something went wrong. Try again.')}
+async function doAuth(k){const em=$('#em').value.trim(),pw=$('#pw').value;aerr(null);if(!em||!pw){aerr({code:'auth/missing-password'});return}try{await(k=='up'?FB.signUp(em,pw):FB.signIn(em,pw))}catch(e){aerr(e)}}
+async function doGoogle(){aerr(null);try{await FB.google()}catch(e){aerr(e)}}
+async function forgot(){const em=$('#em').value.trim();aerr(null);if(!em){aerr({code:'auth/invalid-email'});return}try{await FB.reset(em);const el=$('#aerr');el.style.color='var(--ok)';el.textContent='Reset link sent. Check your email.'}catch(e){aerr(e)}}
+function logout(){FB.out()}
+window.onUser=async u=>{
+  if(!u){V.user=null;st={streak:0,last:'',days:{}};V.scr='auth';R(0);return}
+  V.user=u;
+  try{
+    const cloud=await FB.load(u.uid);
+    if(cloud)st=norm(cloud);
+    else{
+      let leg=null;try{leg=JSON.parse(localStorage.getItem('ielts_site')||'null')}catch(e){}
+      st=norm(leg);
+      await FB.save(u.uid,st);
+      try{localStorage.removeItem('ielts_site')}catch(e){}
+    }
+  }catch(e){
+    app.innerHTML=`<div class="auth"><h1 style="text-align:center;margin-top:60px">Could not load your profile</h1><p class="sub" style="text-align:center">Check your internet and that Firestore is enabled in Firebase.</p><div class="col"><button class="btn" onclick="location.reload()">Try again</button><button class="btn g" onclick="logout()">Log out</button></div></div>`;
+    return;
+  }
+  if(st.theme)document.documentElement.dataset.theme=st.theme;
+  if(V.scr=='load'||V.scr=='auth')V.scr='home';
+  R();
+};
 R();
+</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const fbApp=initializeApp({
+  apiKey:"AIzaSyAYGrAY37UMIsQKerl-Vg2anPzki6FcnaA",
+  authDomain:"ielts-words54.firebaseapp.com",
+  projectId:"ielts-words54",
+  storageBucket:"ielts-words54.firebasestorage.app",
+  messagingSenderId:"800999387060",
+  appId:"1:800999387060:web:3079810c169cd5509c4ce1"
+});
+const auth=getAuth(fbApp),db=getFirestore(fbApp);
+window.FB={
+  signIn:(e,p)=>signInWithEmailAndPassword(auth,e,p),
+  signUp:(e,p)=>createUserWithEmailAndPassword(auth,e,p),
+  google:()=>signInWithPopup(auth,new GoogleAuthProvider()),
+  out:()=>signOut(auth),
+  reset:e=>sendPasswordResetEmail(auth,e),
+  load:async u=>{const s=await getDoc(doc(db,'users',u));return s.exists()?s.data():null},
+  save:(u,d)=>setDoc(doc(db,'users',u),JSON.parse(JSON.stringify(d)))
+};
+onAuthStateChanged(auth,u=>window.onUser(u));
 </script>
 </body>
 </html>
